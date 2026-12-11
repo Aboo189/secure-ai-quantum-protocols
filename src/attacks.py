@@ -106,17 +106,18 @@ def main() -> None:
         except ProtocolError as exc:
             blocked += 1
             print(f"  [BLOCKED] {name:52s} -> {exc.code}: {exc}")
-    print(f"\n{blocked}/{len(ATTACKS)} attacks rejected")
-
     session_c, session_s = run_handshake(HybridClient(IDENTITY.public(), KEM, CTX),
                                          HybridServer(IDENTITY, KEM, CONFIG))
     c, s = session_c.channel(), session_s.channel()
     rec = c.seal(b"prompt")
     s.open(rec)
     try:
-        s.open(rec)
+        s.open(rec)  # attacker re-sends a recorded encrypted AI request
+        print(f"  [FAIL]    {'Replay of an encrypted AI request record'}: attack was NOT detected")
     except ProtocolError as exc:
+        blocked += 1
         print(f"  [BLOCKED] {'Replay of an encrypted AI request record':52s} -> {exc.code}: {exc}")
+    print(f"\n{blocked}/{len(ATTACKS) + 1} attacks rejected")
 
 
 if __name__ == "__main__":
