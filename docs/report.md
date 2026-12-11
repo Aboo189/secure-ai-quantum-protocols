@@ -1,6 +1,6 @@
 # Building Secure AI-Powered Quantum Protocols
 
-**Zamzami Abdulmuhaimin, Kabir Almat**  
+**Mukhambetova Nursulu, Zamzami Abdulmuhaimin, Kabir Almat**  
 **Report with practical implementation, 2026**
 
 ## Abstract

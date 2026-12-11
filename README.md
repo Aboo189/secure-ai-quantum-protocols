@@ -2,7 +2,7 @@
 
 [![tests](../../actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 
-University project by **Zamzami Abdulmuhaimin** and **Kabir Almat** (2026).
+University project by **Mukhambetova Nursulu**, **Zamzami Abdulmuhaimin** and **Kabir Almat** (2026).
 
 **SAIQP/1** is an educational hybrid post-quantum handshake for an AI gateway. It protects AI prompts and responses against *harvest-now-decrypt-later* attacks and shows the protocol-level controls that are easy to get wrong during PQC migration: authenticated negotiation, downgrade resistance, explicit fallback policy, context binding, strict parsing, key confirmation and replay protection. An AI component watches handshake telemetry and flags clients under attack.
 
