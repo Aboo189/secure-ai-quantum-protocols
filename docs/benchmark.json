@@ -1,0 +1,20 @@
+[
+  {
+    "config": "Classical only (X25519 + Ed25519)",
+    "median_ms": 0.358,
+    "p95_ms": 0.393,
+    "handshake_bytes": 970
+  },
+  {
+    "config": "Hybrid KEM (X25519+ML-KEM-768) + Ed25519",
+    "median_ms": 0.591,
+    "p95_ms": 0.632,
+    "handshake_bytes": 4028
+  },
+  {
+    "config": "Full PQ (ML-KEM-768 + Ed25519/ML-DSA-65)",
+    "median_ms": 1.388,
+    "p95_ms": 2.525,
+    "handshake_bytes": 8450
+  }
+]
