@@ -60,7 +60,13 @@ class Alert:
 
 class HandshakeAnomalyDetector:
     def __init__(self, contamination: float = 0.1, random_state: int = 0):
-        from sklearn.ensemble import IsolationForest
+        try:
+            from sklearn.ensemble import IsolationForest
+        except ImportError as exc:
+            raise SystemExit(
+                "The AI monitor needs scikit-learn. Activate the virtual environment "
+                "(source .venv/bin/activate) or run: pip install -r requirements-ai.txt"
+            ) from exc
         self.model = IsolationForest(n_estimators=300, contamination=contamination,
                                      random_state=random_state)
         self._median = self._scale = None
